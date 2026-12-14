@@ -14,7 +14,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent
 PACKAGE = "geb_systems"
 NOTEBOOK = ROOT / "GEB_formal_systems.ipynb"
-MODULES = ["__init__", "strings", "formula", "propcalc", "tnt", "godel", "bloop"]
+MODULES = ["__init__", "strings", "formula", "propcalc", "tnt", "godel", "bloop", "examples"]
 
 Cell = dict[str, Any]
 
@@ -72,14 +72,39 @@ def build_cells() -> list[Cell]:
     ]
     cells.extend(writefile_cell(name) for name in MODULES)
     cells.extend(_miu_cells())
+    cells.extend(_examples_cells("miu_examples", "I"))
     cells.extend(_pq_cells())
+    cells.extend(_examples_cells("pq_examples", "II"))
     cells.extend(_tq_cells())
+    cells.extend(_examples_cells("tq_examples", "III"))
     cells.extend(_propcalc_cells())
+    cells.extend(_examples_cells("propcalc_examples", "VII"))
     cells.extend(_tnt_cells())
+    cells.extend(_examples_cells("tnt_examples", "VIII"))
     cells.extend(_godel_cells())
+    cells.extend(_examples_cells("godel_examples", "IX"))
     cells.extend(_bloop_cells())
+    cells.extend(_examples_cells("bloop_examples", "XIII"))
     cells.append(_things_to_try())
     return cells
+
+
+def _examples_cells(getter: str, chapter: str) -> list[Cell]:
+    """Return a heading and one cell that runs a system's examples from the book."""
+    return [
+        md(
+            f"### Examples from the book (chapter {chapter})\n\n"
+            "The formal strings, derivations and programs of the chapter, as kept in "
+            "`geb_systems.examples`. Each line runs one example through the package and "
+            "prints PASS when it behaves as expected, with the chapter in brackets."
+        ),
+        code(
+            "from geb_systems import examples\n"
+            f"for ex in examples.{getter}():\n"
+            "    ok, detail = examples.check(ex)\n"
+            "    print('PASS' if ok else 'FAIL', f'[{ex.chapter}]', ex.label, '|', detail)"
+        ),
+    ]
 
 
 def _miu_cells() -> list[Cell]:

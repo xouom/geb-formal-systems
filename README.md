@@ -46,6 +46,20 @@ tnt.evaluate("(S0+S0)=SS0")              # True
 godel.encode("S0=S0")                    # the Godel number of a TNT string
 ```
 
+## Examples from the book
+
+`geb_systems.examples` holds formal examples of chapters I, II, III, VII, VIII, IX and XIII as plain data: MIU, pq, tq and C-type strings, Propositional Calculus and TNT formulas, Godel numbers, derivations, and BlooP and FlooP procedures with sample calls.
+Only formal strings, derivations and programs are included; no prose is taken from the book, and every label and description is written for this project.
+Strings that are damaged in the source text were repaired from the sense of the system.
+The derivations and the procedure bodies are written for this project, under the names the book uses, and the package checks each one.
+
+```python
+from geb_systems import examples
+
+for label, ok, detail in examples.check_all():
+    print(ok, label, detail)
+```
+
 ## Prior art
 
 This list comes from a web search and may be incomplete.
@@ -88,7 +102,7 @@ Parts the search did not find in Python:
 
 "Godel, Escher, Bach" is by Douglas R. Hofstadter (Basic Books, 1979).
 This project contains none of its prose.
-The tests use a few of the book's short formal derivations and example programs as test data, so that the code is checked against the book's own cases.
+The tests use a few of the book's short formal derivations and example programs as test data, and `geb_systems.examples` holds the short formal strings and numbers of each chapter's examples, so that the code is checked against the book's own cases.
 The formal systems are his.
 Errors in this project's rules, grammars and programs are this project's own.
 
