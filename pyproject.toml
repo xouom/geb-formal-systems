@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geb-formal-systems"
+version = "0.1.0"
+description = "The formal systems of Godel, Escher, Bach, written with the Lark parsing library."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["lark>=1.2,<2"]
+
+[tool.setuptools]
+packages = ["geb_systems"]
